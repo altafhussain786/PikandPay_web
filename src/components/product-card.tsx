@@ -9,10 +9,10 @@ import { Icon, Stepper, cx, looks } from "./ui";
 export function ProductImage({ p, className, ratio = "aspect-square" }: { p: Product; className?: string; ratio?: string }) {
   const { icon, tint } = looks(p.categoryPath.length ? p.categoryPath : [p.name.en]);
   return (
-    <div className={cx("relative overflow-hidden", ratio, className)} style={{ background: tint }}>
+    <div className={cx("relative overflow-hidden", ratio, className)} style={{ background: p.images[0] ? "#fff" : tint }}>
       {p.images[0] ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.images[0].url} alt={p.name.en} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+        <img src={p.images[0].url} alt={p.name.en} loading="lazy" className="size-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.05]" />
       ) : (
         <div className="flex size-full items-center justify-center"><Icon name={icon} size={64} fill className="text-ink/25" /></div>
       )}

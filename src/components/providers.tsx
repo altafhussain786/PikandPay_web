@@ -50,6 +50,8 @@ export interface CartState {
   add: (v: Pick<Variant, "id" | "minQty" | "weightStep" | "sellType">, qty?: number) => void;
   setQty: (variantId: string, qty: number) => void;
   remove: (variantId: string) => void;
+  /** Puts several items in the cart at once (reorder). */
+  addMany: (list: CartItem[]) => void;
   clear: () => void;
 }
 
@@ -177,6 +179,7 @@ export function Providers({ children }: { children: ReactNode }) {
     },
     setQty: (id, qty) => persist(qty <= 0 ? items.filter((i) => i.variantId !== id) : items.map((i) => (i.variantId === id ? { ...i, qty: Math.round(qty * 1000) / 1000 } : i))),
     remove: (id) => persist(items.filter((i) => i.variantId !== id)),
+    addMany: (list) => persist([...items.filter((i) => !list.some((x) => x.variantId === i.variantId)), ...list]),
     clear: () => { persist([]); setLines([]); },
   };
 
